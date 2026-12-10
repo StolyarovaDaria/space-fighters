@@ -2,6 +2,7 @@ package ui;
 
 import core.GameManager;
 import core.BotEnvironment;
+import core.BotDataCollector;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
@@ -26,7 +27,12 @@ public class BotStatsRenderer {
         BotEnvironment env = manager.getBotEnv();
 
         if (env != null) {
-            g.drawString("Bot is active", 250, 180); // Временная заглушка
+            BotDataCollector dc = env.getDataCollector();
+            if (dc != null) {
+                g.drawString("Recording: " + (dc.isRecording() ? "ON" : "OFF"), 250, 180);
+                g.drawString("Samples collected: " + dc.getSampleCount(), 250, 220);
+            }
+            g.drawString("Model: " + env.getBotModelName(), 250, 260);
         } else {
             g.drawString("Bot environment: not available", 250, 180);
         }
