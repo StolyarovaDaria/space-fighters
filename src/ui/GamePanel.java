@@ -35,6 +35,9 @@ public class GamePanel extends JPanel {
         if (input.isStatsToggle()) {
             renderer.toggleBotStats();
         }
+        if (input.isRecordToggle()) {
+            manager.getBotEnv().getDataCollector().setRecording(!manager.getBotEnv().getDataCollector().isRecording());
+        }
 
         renderer.draw(g2, manager);
     }
