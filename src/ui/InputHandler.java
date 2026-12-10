@@ -10,6 +10,8 @@ public class InputHandler implements KeyListener {
     private boolean pauseConsumed = true;
     private boolean startConsumed = true;
     private boolean upHpConsumed = true, upDmgConsumed = true, upSpdConsumed = true;
+    private boolean recordToggle, statsToggle;
+    private boolean recordToggleConsumed = true, statsToggleConsumed = true;
     public boolean isUp()    { return up;    }
     public boolean isDown()  { return down;  }
     public boolean isLeft()  { return left;  }
@@ -54,6 +56,20 @@ public class InputHandler implements KeyListener {
         }
         return false;
     }
+    public boolean isRecordToggle() {
+        if (recordToggle && recordToggleConsumed) {
+            recordToggleConsumed = false;
+            return true;
+        }
+        return false;
+    }
+    public boolean isStatsToggle() {
+        if (statsToggle && statsToggleConsumed) {
+            statsToggleConsumed = false;
+            return true;
+        }
+        return false;
+    }
     public void keyPressed(KeyEvent e) {
         switch (e.getKeyCode()) {
             case KeyEvent.VK_W, KeyEvent.VK_UP    -> up    = true;
@@ -70,6 +86,8 @@ public class InputHandler implements KeyListener {
             case KeyEvent.VK_7 -> upgradeHp = true;
             case KeyEvent.VK_8 -> upgradeDamage = true;
             case KeyEvent.VK_9 -> upgradeSpeed = true;
+            case KeyEvent.VK_B -> recordToggle = true;
+            case KeyEvent.VK_T -> statsToggle = true;
         }
     }
     public void keyReleased(KeyEvent e) {
@@ -88,6 +106,8 @@ public class InputHandler implements KeyListener {
             case KeyEvent.VK_7 -> { upgradeHp = false; upHpConsumed = true; }
             case KeyEvent.VK_8 -> { upgradeDamage = false; upDmgConsumed = true; }
             case KeyEvent.VK_9 -> { upgradeSpeed = false; upSpdConsumed = true; }
+            case KeyEvent.VK_B -> { recordToggle = false; recordToggleConsumed = true; }
+            case KeyEvent.VK_T -> { statsToggle = false; statsToggleConsumed = true; }
 
         }
     }
