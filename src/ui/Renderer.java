@@ -17,6 +17,9 @@ public class Renderer {
     private BufferedImage imgPlayer, imgBoss, imgLaser, imgHeavy;
     private BufferedImage imgStar, imgFast;
     private BufferedImage imgHeal, imgShield, imgFire, imgSpeed, imgArmor, imgLifesteal;
+    private BufferedImage imgBot;
+    private final BotStatsRenderer botStats = new BotStatsRenderer();
+    private boolean showBotStats = false;
 
     public Renderer() {
         imgPlayer = loadImage("/player.png");
@@ -33,7 +36,10 @@ public class Renderer {
         imgSpeed = loadImage("/powerup_speed.png");
         imgArmor = loadImage("/powerup_armor.png");
         imgLifesteal = loadImage("/powerup_lifesteal.png");
+        imgBot = loadImage("/bot_enemy.png");
     }
+    public void toggleBotStats() { showBotStats = !showBotStats; }
+    public boolean isBotStatsVisible() { return showBotStats; }
 
     private BufferedImage loadImage(String filename) {
         try {
@@ -56,6 +62,9 @@ public class Renderer {
             case PAUSED -> { drawEntities(g, manager.getEntities()); hud.draw(g, manager); menu.drawPause(g, manager); }
             case MENU -> menu.drawMenu(g);
             case GAME_OVER -> menu.drawGameOver(g, manager);
+        }
+        if (showBotStats) {
+            botStats.draw(g, manager);
         }
     }
 
@@ -87,6 +96,13 @@ public class Renderer {
                     g.drawImage(imgBoss, x, y, 270, 140, null);
                 } else {
                     g.setColor(Color.RED); g.fillRect(x, y, 270, 140);
+                }
+            } else if (e instanceof BotEnemy) {
+                if (imgBot != null) {
+                    g.drawImage(imgBot, x - 20, y - 15, 80, 80, null);
+                } else {
+                    g.setColor(Color.MAGENTA);
+                    g.fillRect(x, y, 40, 40);
                 }
 
             } else if (e instanceof Enemy) {
