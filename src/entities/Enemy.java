@@ -6,13 +6,15 @@ import java.util.List;
 
 public class Enemy extends GameObject {
     private static final int STOP_Y = 300;
-    private static final long STOP_DURATION_MS = 2500, SHOOT_INTERVAL_MS = 3000;
+    private static final long STOP_DURATION_MS = 2500;
+    protected static final long SHOOT_INTERVAL_MS = 3000;
     protected boolean canStop = true;
     protected int damage;
     protected final List<Bullet> pendingBullets = new ArrayList<>();
     private final double originalDy;
     private boolean alreadyStopped, currentlyStopped;
-    private long stopStartTime, lastShotTime = System.currentTimeMillis();
+    private long stopStartTime;
+    protected long lastShotTime = System.currentTimeMillis();
 
     public Enemy(double x, double y, double speed) {
         this(x, y, speed, 30, 5);
