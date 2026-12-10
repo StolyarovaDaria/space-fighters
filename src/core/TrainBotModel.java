@@ -3,14 +3,21 @@ package core;
 import weka.classifiers.trees.J48;
 import weka.core.Instances;
 import weka.core.converters.CSVLoader;
+import weka.filters.Filter;
+import weka.filters.unsupervised.attribute.NumericToNominal;
 import java.io.File;
 
 public class TrainBotModel {
     public static void main(String[] args) {
         try {
             CSVLoader loader = new CSVLoader();
+            loader.setNoHeaderRowPresent(true);
             loader.setSource(new File("bot_training_data.csv"));
             Instances data = loader.getDataSet();
+            NumericToNominal filter = new NumericToNominal();
+            filter.setAttributeIndices("last");
+            filter.setInputFormat(data);
+            data = Filter.useFilter(data, filter);
             data.setClassIndex(data.numAttributes() - 1);
             J48 tree = new J48();
             tree.buildClassifier(data);
