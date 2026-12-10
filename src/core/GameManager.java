@@ -4,10 +4,7 @@ import entities.Entity;
 import entities.Player;
 import entities.Bullet;
 import entities.Enemy;
-import entities.PowerUp;
 import ui.InputHandler;
-
-import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,12 +22,15 @@ public class GameManager {
     private SpawnManager spawnManager;
     private ScoreManager scoreManager;
     private UpgradeManager upgradeManager = new UpgradeManager();
+    private BotEnvironment botEnv;
 
     public GameManager(InputHandler input, int screenWidth, int screenHeight) {
         this.input = input;
         this.screenWidth = screenWidth;
         this.screenHeight = screenHeight;
         this.spawnManager = new SpawnManager(screenWidth);
+        this.botEnv = new BotEnvironment(this);
+        this.spawnManager.setBotEnvironment(this.botEnv);
         this.scoreManager = new ScoreManager();
         int maxHp = (difficulty == 0) ? 150 : (difficulty == 2) ? 70 : 100;
         this.player = new Player(screenWidth / 2.0, screenHeight - 100, maxHp);
@@ -64,6 +64,7 @@ public class GameManager {
 
     private void updatePlaying() {
         handlePlayerInput();
+        botEnv.collectData(player, input);
         for (Entity e : entities) {
             e.update();
             if (e instanceof entities.Enemy) {
@@ -118,6 +119,7 @@ public class GameManager {
     public void gameOver() {
         state = GameState.GAME_OVER;
         scoreManager.saveHighScore();
+        botEnv.save();
     }
 
     public void addEntity(Entity e) {
@@ -143,13 +145,8 @@ public class GameManager {
     public SpawnManager getSpawnManager() {
         return spawnManager;
     }
-    public int getScreenWidth() {
-        return screenWidth;
-    }
-    public int getScreenHeight() {
-        return screenHeight;
-    }
     public List<Entity> getEntities() { return entities; }
     public ComboManager getComboManager() { return comboManager; }
     public UpgradeManager getUpgradeManager() { return upgradeManager; }
+    public BotEnvironment getBotEnv() { return botEnv; }
 }

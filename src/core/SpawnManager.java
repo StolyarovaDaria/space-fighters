@@ -13,6 +13,8 @@ public class SpawnManager {
     private int enemiesSpawned = 0;
     private long lastSpawnTime = 0;
     private int difficulty = 1;
+    private BotEnvironment botEnv;
+    private boolean botSpawnedThisWave = false;
 
     public SpawnManager(int screenWidth) {
         this.screenWidth = screenWidth;
@@ -22,12 +24,17 @@ public class SpawnManager {
         this.difficulty = diff;
     }
 
+    public void setBotEnvironment(BotEnvironment env) { this.botEnv = env; }
+
     public void reset() {
         wave = 0;
         startNextWave();
     }
 
     public void update(GameManager manager) {
+        if (enemiesSpawned == 0) {
+            botSpawnedThisWave = false;
+        }
         if (enemiesSpawned >= enemiesToSpawn) {
             if (!manager.hasEnemies()) {
                 startNextWave();
@@ -43,7 +50,12 @@ public class SpawnManager {
                 if (r == 0) manager.addEntity(new LaserBoss(screenWidth / 2.0, -100));
                 else if (r == 1) manager.addEntity(new HeavyBoss(screenWidth / 2.0, -100));
                 else manager.addEntity(new Boss(screenWidth / 2.0, -100));
-            } else {
+            }
+            else if (!botSpawnedThisWave && botEnv != null) {
+                botEnv.activateBot();
+                botSpawnedThisWave = true;
+            }
+            else {
                 double enemySpeed = (difficulty == 0) ? 1.0 : (difficulty == 2) ? 2.5 : 1.5;
                 int hp = 30 + (wave * 10);
                 int dmg = 10 + (wave * 2);
