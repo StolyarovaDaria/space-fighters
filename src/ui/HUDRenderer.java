@@ -50,5 +50,16 @@ public class HUDRenderer {
             g.setColor(Color.YELLOW);
             g.drawString("COMBO x" + combo, 20, 160);
         }
+        g.setFont(statsFont);
+        g.setColor(new Color(180, 180, 180));
+
+        core.BotEnvironment env = manager.getBotEnv();
+        if (env != null) {
+            core.BotDataCollector dc = env.getDataCollector();
+            if (dc != null) {
+                String rec = dc.isRecording() ? "REC" : "OFF";
+                g.drawString("AI data: " + rec + " (" + dc.getSampleCount() + ")", 20, 580);
+            }
+        }
     }
 }
