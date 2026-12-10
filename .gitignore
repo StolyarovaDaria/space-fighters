@@ -37,3 +37,5 @@ bin/
 
 ### Game ###
 highscore.txt
+bot_training_data.csv
+bot_model.model
